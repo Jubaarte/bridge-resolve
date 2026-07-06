@@ -1,0 +1,31 @@
+name: Build BridgeResolve.exe
+
+on:
+  workflow_dispatch:  # Botão manual: Actions > Build > Run workflow
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Instalar PyInstaller
+        run: |
+          pip install PySide6 Pillow pyinstaller
+      
+      - name: Gerar executável (Windows real)
+        run: |
+          pyinstaller resolve_asset_bridge.spec --noconfirm
+      
+      - name: Upload do BridgeResolve.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: BridgeResolve.exe
+          path: dist/BridgeResolve.exe
